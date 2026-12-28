@@ -1,4 +1,4 @@
-const CACHE='become-muslim-offline-1'
+const CACHE='become-muslim-offline-2'
 // Kept across site updates, so the voice model downloads only once.
 const MODELS='become-muslim-voice-nvidia-1'
 const SHELL=['./','./index.html','./home.css','./guide.js','./declaration.js?v=nvidia-1','./model-worker.js?v=nvidia-1','./icon.svg','./icon-180.png','./fonts/NotoKufiArabic-n-300_800-arabic.woff2','./fonts/NotoKufiArabic-n-300_800-latin-ext.woff2','./fonts/NotoKufiArabic-n-300_800-latin.woff2','./fonts/Outfit-n-300_700-latin-ext.woff2','./fonts/Outfit-n-300_700-latin.woff2','./NOTICE']

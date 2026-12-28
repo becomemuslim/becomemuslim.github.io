@@ -1,0 +1,9 @@
+Become Muslim
+
+To see the design: unzip this folder and double-click index.html.
+
+The voice check needs the page to run from a web address, not a double-click.
+On this computer: open a terminal in this folder and run
+    python3 -m http.server 8000
+then open http://localhost:8000 in Chrome.
+Online it must be an https address.

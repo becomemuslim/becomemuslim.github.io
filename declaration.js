@@ -114,25 +114,25 @@ function showResult({ text, first, second }) {
   document.querySelector("#secondPart").dataset.detected = String(second);
   if (first && second) {
     resultCard.dataset.kind = "heard";
-    resultAnswer.textContent = "YES";
+    resultAnswer.textContent = t("HEARD", "DUYULDU");
     resultTitle.textContent = t(
       "Both statements were heard",
       "İki cümle de duyuldu",
     );
     resultMessage.textContent = t(
-      "If you said them sincerely and believe them, you are a Muslim. Take your next step whenever you’re ready.",
-      "Bu sözleri içtenlikle ve inanarak söylediysen Müslümansın. Hazır olduğunda bir sonraki adıma geçebilirsin.",
+      "The microphone detected both parts of the Shahada. Only Allah knows what is in your heart.",
+      "Mikrofon şehadetin her iki bölümünü de algıladı. Kalbindekini ancak Allah bilir.",
     );
   } else {
     resultCard.dataset.kind = "unclear";
-    resultAnswer.textContent = "NOT CLEAR";
+    resultAnswer.textContent = t("NOT CLEAR", "NET DEĞİL");
     resultTitle.textContent = t(
       "We could not hear both statements clearly",
       "İki cümleyi de net duyamadık",
     );
     resultMessage.textContent = t(
-      "This is only about the recording, not your faith. If you said both statements sincerely and believe them, you are a Muslim, even if your pronunciation was not perfect. You can also record again.",
-      "Bu sonuç yalnızca sesle ilgilidir. İki cümleyi de inanarak ve içtenlikle söylediysen telaffuzun kusursuz olmasa da Müslümansın. İstersen tekrar kaydedebilirsin.",
+      "The microphone may have missed some words. This result says nothing about your faith. You can try again if you wish.",
+      "Mikrofon bazı kelimeleri kaçırmış olabilir. Bu sonuç imanını ölçmez. İstersen tekrar deneyebilirsin.",
     );
   }
   resultCard.hidden = false;

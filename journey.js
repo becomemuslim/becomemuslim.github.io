@@ -2,7 +2,10 @@
 const topics = {
   salah: [t("Learn salah", "Namaz öğren"), "#salah"],
   wudu: [t("Learn wudu", "Abdest öğren"), "#wudu"],
-  read: [t("Read Al-Fatihah", "Fâtiha’yı oku"), "https://quran.com/1"],
+  read: [
+    t("Al-Fatihah (Turkish)", "Fâtiha’yı oku"),
+    "https://kuran.diyanet.gov.tr/tefsir/sure/1",
+  ],
   listen: [
     t("Listen to the Quran", "Kur’an dinle"),
     "https://qurraan.github.io/",
@@ -10,7 +13,10 @@ const topics = {
   shahada: [t("Read the Shahada", "Şehadeti oku"), "#shahada"],
   belief: [t("Explore beliefs", "İnanç esasları"), "#beliefs"],
   questions: [t("Common questions", "Sık sorulan sorular"), "#questions"],
-  ikhlas: [t("Read Al-Ikhlas", "İhlâs’ı oku"), "https://quran.com/112"],
+  ikhlas: [
+    t("Al-Ikhlas (Turkish)", "İhlâs’ı oku"),
+    "https://kuran.diyanet.gov.tr/tefsir/sure/112",
+  ],
   dhikr: [t("Open GetDhikr", "GetDhikr’ı aç"), "https://getdhikr.github.io/"],
 };
 const days = [
@@ -150,9 +156,9 @@ const days = [
   [
     "read",
     "Read for meaning",
-    "Read the next verse and its translation. What does it teach you about asking for guidance?",
+    "Read the verse in Al-Fatihah where we ask Allah to guide us to the straight path. Think about a choice you face today.",
     "Anlamını düşün",
-    "Sıradaki ayeti ve mealini oku. Doğru yolu istemek hakkında sana ne öğretiyor?",
+    "Fâtiha’da Allah’tan bizi doğru yola iletmesini dilediğimiz ayeti ve mealini oku. Bugün vereceğin bir kararı düşün.",
   ],
   [
     "questions",
@@ -212,7 +218,7 @@ const days = [
   ],
   [
     "read",
-    "Read Al-Fatihah together",
+    "Al-Fatihah (Turkish) together",
     "Recite what you know, then listen to the full chapter. Keep practising any line you find difficult.",
     "Fâtiha’yı birlikte oku",
     "Bildiğin ayetleri oku, sonra surenin tamamını dinle. Zorlandığın ayetleri çalışmaya devam et.",
@@ -228,53 +234,57 @@ const days = [
 const guides = [
   [
     "wudu",
-    t("Wudu · Before prayer", "Abdest · Namazdan önce"),
-    "https://quran.com/5/6",
-    t("Quran 5:6", "Mâide 5:6"),
+    t("Wudu · Hanafi practice", "Abdest · Hanefî mezhebi"),
+    "https://islamansiklopedisi.org.tr/abdest",
+    t("TDV · Wudu (Turkish)", "TDV · Abdest"),
     [
       t(
-        "Begin with the intention to make wudu. Wash your hands, then rinse your mouth and gently clean your nose.",
-        "Abdest almaya niyet et. Ellerini yıka, ağzına ve burnuna su vererek temizle.",
+        "Intend to make wudu and say Bismillah. Wash your hands to the wrists, rinse your mouth and clean your nose with water. These are Sunnah practices.",
+        "Abdeste niyet et ve besmele çek. Ellerini bileklerine kadar yıka, ağzına ve burnuna su verip temizle. Bunlar abdestin sünnetlerindendir.",
       ),
       t(
-        "Wash your whole face, then wash both forearms including the elbows, starting with the right.",
+        "Wash your entire face. Then wash both arms, including the elbows, starting with the right.",
         "Yüzünün tamamını yıka. Sağdan başlayarak iki kolunu dirseklerle birlikte yıka.",
       ),
       t(
-        "With wet hands, wipe over your head and wipe your ears.",
-        "Islak ellerle başını ve kulaklarını mesh et.",
+        "With wet hands, wipe your head. Wiping at least a quarter of the head is obligatory. Wiping the whole head and the ears is Sunnah.",
+        "Islak ellerinle başını mesh et. Başın en az dörtte birini mesh etmek farzdır. Başın tamamını ve kulakları mesh etmek sünnettir.",
       ),
       t(
-        "Wash both feet up to and including the ankles, starting with the right. Make sure water reaches between the toes.",
-        "Sağdan başlayarak ayaklarını topuklarla birlikte yıka. Suyun parmak aralarına ulaşmasına dikkat et.",
+        "Wash both feet, including the ankles, starting with the right. Make sure water reaches between the toes.",
+        "Sağdan başlayarak iki ayağını ayak bileklerindeki kemiklerle birlikte yıka. Suyun parmak aralarına ulaşmasına dikkat et.",
       ),
     ],
   ],
   [
     "salah",
-    t("Salah · A prayer cycle", "Namaz · Bir rekât"),
-    "https://sunnah.com/bukhari:757",
-    t("Read the hadith", "Hadisi oku"),
+    t("Salah · Hanafi practice", "Namaz · Hanefî mezhebi"),
+    "https://islamansiklopedisi.org.tr/namaz",
+    t("TDV · Prayer (Turkish)", "TDV · Namaz"),
     [
       t(
-        "The five daily prayers are Fajr, Dhuhr, Asr, Maghrib and Isha. Check local times. Make wudu, dress appropriately and face the Kaaba.",
-        "Günlük beş namaz sabah, öğle, ikindi, akşam ve yatsıdır. Yerel vakitleri kontrol et. Abdest al, uygun şekilde giyin ve kıbleye dön.",
+        "The obligatory parts of the five daily prayers are Fajr (2 units), Dhuhr (4), Asr (4), Maghrib (3) and Isha (4). Here is the first unit, called a rak‘ah, when praying alone.",
+        "Sabah namazının farzı 2, öğlenin 4, ikindinin 4, akşamın 3, yatsının 4 rekâttır. Aşağıda tek başına kılınan bir farz namazın ilk rekâtını öğrenebilirsin.",
       ),
       t(
-        "Intend the prayer in your heart. Stand if able and begin with “Allahu akbar” (Allah is the Greatest). Recite Al-Fatihah.",
-        "Kılacağın namaza kalben niyet et. Gücün yetiyorsa ayakta “Allahu ekber” diyerek başla. Fâtiha’yı oku.",
+        "Check that the prayer time has begun. Make wudu, wear clean clothing that covers the required parts of your body and face the Kaaba in a clean place.",
+        "Namaz vaktinin girdiğinden emin ol. Abdest al, örtülmesi gereken yerlerini temiz bir giysiyle ört. Temiz bir yerde kıbleye dön.",
       ),
       t(
-        "Bow, resting your hands on your knees. Pause, then return to standing upright.",
-        "Rükûya eğil ve ellerini dizlerine koy. Biraz bekle ve tam doğrul.",
+        "Intend the prayer in your heart. Stand if able and begin with “Allahu akbar”. Recite the opening prayer (Subhanaka), seek refuge in Allah, say Bismillah, then recite Al-Fatihah and a short surah.",
+        "Kılacağın namaza kalben niyet et. Gücün yetiyorsa ayakta “Allahü ekber” diyerek namaza başla. Sübhâneke’yi oku. Eûzü besmeleden sonra Fâtiha’yı ve ardından kısa bir sûreyi oku.",
       ),
       t(
-        "Prostrate with your forehead and nose on the ground. Sit briefly, then prostrate again. This completes the movements of one rak‘ah.",
-        "Alnın ve burnun yere değecek şekilde secde et. Kısa bir süre otur, sonra tekrar secdeye git. Böylece bir rekâtın hareketleri tamamlanır.",
+        "Say “Allahu akbar” and bow with your hands on your knees. Pause, then stand fully upright and pause again.",
+        "“Allahü ekber” diyerek rükûya eğil, ellerini dizlerine koy. Rükûda bir süre dur. Sonra tam doğrul ve ayakta bir süre bekle.",
       ),
       t(
-        "The obligatory prayers have 2, 4, 4, 3 and 4 cycles respectively. Ask a teacher to demonstrate the recitations, seated testimony and closing greetings for a complete prayer.",
-        "Vakit sırasına göre farz namazlar 2, 4, 4, 3 ve 4 rekâttır. Namazın tamamını öğrenmek için bir hocadan kıraati, oturuşta okunan duaları ve selamı göstermesini iste.",
+        "Prostrate with your forehead and nose on the ground. Sit briefly, then prostrate a second time. Pause in each position. This completes the first rak‘ah.",
+        "Alnın ve burnun yere değecek şekilde secdeye git. Doğrulup otur, ardından ikinci secdeyi yap. Her harekette bir süre dur. Böylece ilk rekât tamamlanır.",
+      ),
+      t(
+        "Stand for the second rak‘ah. Ask a teacher to show you the remaining units, the words of each movement, the seated recitations and the closing salams.",
+        "İkinci rekât için ayağa kalk. Diğer rekâtları, her harekette söylenecek sözleri, oturuşlarda okunan duaları ve selam verişi bir hocadan uygulamalı olarak öğren.",
       ),
     ],
   ],
@@ -289,8 +299,8 @@ for (const [key, label, url, source, lines] of guides) {
     lines.map((line) => "<li>" + line + "</li>").join("") +
     "</ol><p>" +
     t(
-      "This is a starting point. A teacher can show you the details of your tradition.",
-      "Bu bir başlangıç rehberidir. Bir hocadan mezhebine göre ayrıntıları öğrenebilirsin.",
+      "This short introduction follows the Hanafi school. Some details differ in other Sunni schools.",
+      "Bu kısa anlatım Hanefî mezhebine göredir. Diğer Ehl-i sünnet mezheplerinde bazı uygulamalar farklılık gösterebilir.",
     ) +
     '</p><a class="link" href="' +
     url +

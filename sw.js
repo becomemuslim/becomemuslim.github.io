@@ -1,4 +1,4 @@
-const CACHE = "become-muslim-offline-6";
+const CACHE = "become-muslim-offline-7";
 // Kept across site updates, so the voice model downloads only once.
 const MODELS = "become-muslim-voice-nvidia-1";
 const SHELL = [
@@ -9,6 +9,10 @@ const SHELL = [
   "./about.html",
   "./about-tr.html",
   "./journey.js",
+  "./lessons.js",
+  "./practice-art.js",
+  "./practice.js",
+  "./practice.css",
   "./pattern.svg",
   "./bosphorus.webp",
   "./index.html",

@@ -582,13 +582,13 @@ summary:hover {
 }
 
 :root {
-  --bg: #fbf7eb;
+  --bg: #faf7ef;
   --ink: #0c3932;
   --muted: #45635b;
   --accent: #11614e;
   --on: white;
   --line: #134c3936;
-  --soft: #f0e8d4;
+  --soft: #f1ecdf;
   --card: #fffdf6;
   --r: 999px;
   --r2: 18px;
@@ -598,8 +598,8 @@ summary:hover {
   --lat: Outfit, sans-serif;
   --hw: 400;
   --ht: -0.038em;
-  --gold: #e9c481;
-  --deep: #073c34;
+  --gold: #f6d396;
+  --deep: #042f30;
   --warm: #8b581f;
   --focus: #cf8633;
 }
@@ -676,28 +676,52 @@ footer {
 #navigation a {
   font-weight: 400;
 }
+
+.head {
+  background: linear-gradient(105deg, #032829, var(--deep));
+}
+.head .bar {
+  border: 0;
+  min-height: 80px;
+}
+.head {
+  border-bottom: 1px solid #f2cc8f38;
+}
+.tools {
+  border: 1px solid #fff4dc36;
+  border-radius: 32px;
+  padding: 1px 4px;
+}
+#navigation a:hover,
+#navigation a[aria-current] {
+  color: var(--gold);
+  text-decoration-thickness: 1px;
+}
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% 43%, #e8c47722, transparent 43%), var(--deep);
+  background: var(--bg);
 }
-.hero:after {
+.hero:before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 64px;
   z-index: -1;
-  opacity: 0.075;
-  background: url("pattern.svg") center/96px;
-  mask-image: linear-gradient(90deg, transparent 10%, #000 100%);
+  background:
+    linear-gradient(90deg, #03262788, #03262790 37%, transparent 61%),
+    url("bosphorus.webp") 74% 20% / cover no-repeat,
+    #032627;
+}
+.night .hero:before {
+  filter: brightness(0.74);
 }
 .welcome {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5%;
-  align-items: center;
-  padding-block: clamp(32px, 5vw, 78px) clamp(52px, 6vw, 86px);
+  grid-template-columns: 100%;
+}
+.intro {
+  text-shadow: 0 2px 12px #001d213d;
+  padding-block: clamp(68px, 7.2vw, 144px) clamp(84px, 9vw, 185px);
 }
 .eyebrow,
 .lesson small {
@@ -717,72 +741,150 @@ footer {
   background: currentColor;
 }
 .hero .eyebrow,
-.hero em,
-.paths small,
-.paths i {
+.hero em {
   color: var(--gold);
 }
 h1 {
   font-size: clamp(4rem, 7.7vw, 7.2rem);
   line-height: 0.97;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.055em;
 }
 h1 em {
   font-weight: 400;
 }
 .intro > p {
   font-size: clamp(1.1rem, 1.45vw, 1.26rem);
-  max-width: 37ch;
+  max-width: min(35ch, 44%);
   line-height: 1.55;
   color: #dee9df;
   margin: 24px 0 32px;
 }
+
+.etch {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.55;
+  color: var(--warm);
+  flex: none;
+}
 .paths {
-  max-width: 465px;
-  border-top: 1px solid #ecddae55;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 .paths a {
+  background: var(--card);
+  color: var(--ink);
   display: flex;
   align-items: center;
-  gap: 20px;
-  border-bottom: 1px solid #ecddae55;
-  padding: 16px 0;
-  font-size: 1.17rem;
+  padding: 22px clamp(18px, 1.9vw, 32px);
+  gap: clamp(12px, 1.35vw, 22px);
+  min-height: 128px;
+  font: 500 clamp(1.28rem, 1.73vw, 1.64rem)/1.18 var(--head);
+  letter-spacing: -0.025em;
+  border: 1px solid #bb995044;
+  border-radius: 18px;
   text-decoration: none;
-  transition: color 0.25s;
+  text-wrap: balance;
+  box-shadow:
+    0 12px 30px #062e2910,
+    0 2px 4px #062e2909;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
 }
-.paths small {
-  font: italic 1.07rem var(--head);
+.paths .etch {
+  width: clamp(42px, 4.1vw, 64px);
+  height: auto;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--gold);
 }
 .paths i {
   margin-left: auto;
-  transition: transform 0.3s;
+  color: var(--warm);
+  transition: transform 0.25s;
 }
 .paths a:hover {
-  color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px #062e2922;
 }
 .paths a:hover i {
-  transform: translate(5px);
+  transform: translateX(4px);
 }
-.dawn {
-  height: auto;
-  width: 100%;
-  max-height: 690px;
-  animation: arrive 1.25s ease-out both;
-  filter: drop-shadow(0 10px 20px #031f1b44);
+#beliefs > .eyebrow {
+  justify-content: center;
 }
-.night .dawn {
-  filter: hue-rotate(16deg) brightness(0.74);
+#beliefs > .eyebrow:after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
 }
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+#beliefs h2 {
+  text-align: center;
+}
+.cols .etch {
+  margin-bottom: 16px;
+}
+.reader,
+.lesson {
+  box-shadow:
+    0 10px 34px #052d260a,
+    inset 0 0 0 1px #c8ad7459;
+}
+.reader {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.reader:before,
+.lesson:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.18;
+  background: url(pattern.svg) center/80px;
+  mask-image: linear-gradient(90deg, #000, transparent 22% 78%, #000);
+}
+.lesson {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.lesson:before {
+  mask-image: radial-gradient(circle at top right, #000, transparent 45%);
+}
+.statement + .statement {
+  position: relative;
+}
+.statement + .statement:before {
+  content: "✦";
+  color: var(--warm);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  padding: 0 18px;
+}
+#calendar button,
+.resources a {
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+#calendar button:hover,
+.resources a:hover {
+  box-shadow: 0 0 0 1px var(--warm);
+}
+footer {
+  border-top: 3px solid #bb9950;
 }
 .pad {
   padding-block: clamp(64px, 7.5vw, 110px);
@@ -804,7 +906,7 @@ h3 {
   margin: 48px auto;
 }
 .cols > div {
-  border-top: 2px solid var(--line);
+  border-top: 1px solid var(--line);
   padding-top: 24px;
 }
 .cols p,
@@ -1133,18 +1235,36 @@ progress {
   .wrap {
     width: 89%;
   }
-  .paths a {
-    font-size: 1.02rem;
-    gap: 12px;
+
+  #navigation a:is(:hover, [aria-current]) {
+    color: var(--accent);
   }
-  .welcome {
-    gap: 1%;
-    grid-template-columns: 1.1fr 1fr;
+  .paths {
+    gap: 10px;
+  }
+  .paths a {
+    font-size: 1.16rem;
+    padding: 16px;
+    gap: 10px;
+  }
+  .paths i {
+    display: none;
+  }
+  .hero:before {
+    background-size:
+      100% 100%,
+      auto 100%;
+    background-position:
+      0,
+      78% center;
+  }
+  .intro > p {
+    max-width: 44%;
   }
 }
 @media (max-width: 700px) {
   .head .bar {
-    min-height: 70px;
+    min-height: 66px;
   }
   .brand {
     font-size: 1.23rem;
@@ -1156,6 +1276,8 @@ progress {
   }
   .tools {
     gap: 0;
+    border: 0;
+    padding: 0;
   }
   .head .wrap {
     width: 94%;
@@ -1167,30 +1289,79 @@ progress {
     min-width: 34px;
     width: 36px;
   }
-  .welcome {
+  .intro {
+    padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    padding-top: 46px;
-    gap: 28px;
+    justify-content: flex-end;
+    min-height: clamp(378px, 101vw, 500px);
   }
-  .dawn {
-    align-self: center;
-    max-width: 340px;
-    margin-bottom: -26px;
+  .hero:before {
+    inset: 0 0 auto;
+    height: calc(100% - 175px);
+    background:
+      linear-gradient(0deg, #032627 0%, #032627f0 21%, transparent 57%),
+      linear-gradient(90deg, #022629d9, #02262995 41%, transparent 77%),
+      url(bosphorus.webp) 81% top / auto 94% no-repeat,
+      #032627;
+  }
+  .intro .eyebrow {
+    font-size: 0.69rem;
+    gap: 9px;
+    margin: 36px 0 16px;
+  }
+  .intro .eyebrow:before {
+    width: 22px;
   }
   h1 {
-    font-size: clamp(3.65rem, 15vw, 5.7rem);
+    font-size: clamp(3.25rem, 13.8vw, 5.7rem);
   }
   .intro > p {
-    margin: 18px 0 24px;
+    max-width: 33ch;
+    margin: 18px 0 32px;
+    font-size: 1.05rem;
   }
   .paths {
-    max-width: none;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px #062e2914;
+    background: var(--card);
+    padding: 0 16px;
   }
   .paths a {
-    padding-block: 15px;
-    font-size: 1.08rem;
+    min-height: 78px;
+    padding: 12px 0;
+    gap: 14px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 1.23rem;
+  }
+  .paths a + a {
+    border-top: 1px solid var(--line);
+  }
+  .paths a:is(:focus-visible, :hover) {
+    transform: none;
+    box-shadow: none;
+    color: var(--warm);
+  }
+  .paths .etch {
+    width: 40px;
+    padding: 7px;
+  }
+  .paths i {
+    display: flex;
+  }
+  .cols .etch {
+    float: left;
+    margin-right: 16px;
+    width: 32px;
+    height: 32px;
+  }
+  .cols p {
+    clear: left;
   }
   .resources {
     gap: 10px;

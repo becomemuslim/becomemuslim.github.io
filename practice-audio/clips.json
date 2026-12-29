@@ -1,0 +1,904 @@
+{
+ "ar": {
+  "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ": [
+   0,
+   15299
+  ],
+  "بِسْمِ": [
+   15299,
+   7149
+  ],
+  "اللَّهِ": [
+   22448,
+   6940
+  ],
+  "الرَّحْمَٰنِ": [
+   29388,
+   11328
+  ],
+  "الرَّحِيمِ": [
+   40716,
+   8821
+  ],
+  "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ": [
+   49537,
+   48109
+  ],
+  "أَشْهَدُ": [
+   97646,
+   8403
+  ],
+  "أَنْ": [
+   106049,
+   6731
+  ],
+  "لَا": [
+   112780,
+   7985
+  ],
+  "إِلٰهَ": [
+   120765,
+   8194
+  ],
+  "إِلَّا": [
+   128959,
+   8194
+  ],
+  "اللَّهُ": [
+   137153,
+   7567
+  ],
+  "وَحْدَهُ": [
+   144720,
+   9448
+  ],
+  "شَرِيكَ": [
+   154168,
+   10701
+  ],
+  "لَهُ": [
+   164869,
+   6731
+  ],
+  "وَأَشْهَدُ": [
+   171600,
+   9239
+  ],
+  "أَنَّ": [
+   180839,
+   6731
+  ],
+  "مُحَمَّدًا": [
+   187570,
+   10701
+  ],
+  "عَبْدُهُ": [
+   198271,
+   8821
+  ],
+  "وَرَسُولُهُ": [
+   207092,
+   10493
+  ],
+  "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ": [
+   217585,
+   31181
+  ],
+  "اللَّهُمَّ": [
+   248766,
+   8612
+  ],
+  "اجْعَلْنِي": [
+   257378,
+   10910
+  ],
+  "مِنَ": [
+   268288,
+   4641
+  ],
+  "التَّوَّابِينَ": [
+   272929,
+   11328
+  ],
+  "وَاجْعَلْنِي": [
+   284257,
+   12373
+  ],
+  "الْمُتَطَهِّرِينَ": [
+   296630,
+   13209
+  ],
+  "اللَّهُ أَكْبَرُ": [
+   309839,
+   11328
+  ],
+  "أَكْبَرُ": [
+   321167,
+   8612
+  ],
+  "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ": [
+   329779,
+   52915
+  ],
+  "سُبْحَانَكَ": [
+   382694,
+   10910
+  ],
+  "وَبِحَمْدِكَ": [
+   393604,
+   12373
+  ],
+  "وَتَبَارَكَ": [
+   405977,
+   9239
+  ],
+  "اسْمُكَ": [
+   415216,
+   9866
+  ],
+  "وَتَعَالَىٰ": [
+   425082,
+   10910
+  ],
+  "جَدُّكَ": [
+   435992,
+   10493
+  ],
+  "وَلَا": [
+   446485,
+   8821
+  ],
+  "غَيْرُكَ": [
+   455306,
+   9657
+  ],
+  "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ": [
+   464963,
+   20106
+  ],
+  "أَعُوذُ": [
+   485069,
+   6940
+  ],
+  "بِاللَّهِ": [
+   492009,
+   6522
+  ],
+  "الشَّيْطَانِ": [
+   498531,
+   7985
+  ],
+  "الرَّجِيمِ": [
+   506516,
+   9030
+  ],
+  "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ": [
+   515546,
+   21568
+  ],
+  "الْحَمْدُ": [
+   537114,
+   7985
+  ],
+  "لِلَّهِ": [
+   545099,
+   9030
+  ],
+  "رَبِّ": [
+   554129,
+   5477
+  ],
+  "الْعَالَمِينَ": [
+   559606,
+   12582
+  ],
+  "الرَّحْمَٰنِ الرَّحِيمِ": [
+   572188,
+   14045
+  ],
+  "مَالِكِ يَوْمِ الدِّينِ": [
+   586233,
+   15299
+  ],
+  "مَالِكِ": [
+   601532,
+   9866
+  ],
+  "يَوْمِ": [
+   611398,
+   7985
+  ],
+  "الدِّينِ": [
+   619383,
+   8821
+  ],
+  "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ": [
+   628204,
+   23867
+  ],
+  "إِيَّاكَ": [
+   652071,
+   11537
+  ],
+  "نَعْبُدُ": [
+   663608,
+   9448
+  ],
+  "وَإِيَّاكَ": [
+   673056,
+   11328
+  ],
+  "نَسْتَعِينُ": [
+   684384,
+   10701
+  ],
+  "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ": [
+   695085,
+   16135
+  ],
+  "اهْدِنَا": [
+   711220,
+   10701
+  ],
+  "الصِّرَاطَ": [
+   721921,
+   10910
+  ],
+  "الْمُسْتَقِيمَ": [
+   732831,
+   10910
+  ],
+  "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ": [
+   743741,
+   36406
+  ],
+  "صِرَاطَ": [
+   780147,
+   9239
+  ],
+  "الَّذِينَ": [
+   789386,
+   10284
+  ],
+  "أَنْعَمْتَ": [
+   799670,
+   8612
+  ],
+  "عَلَيْهِمْ": [
+   808282,
+   9657
+  ],
+  "غَيْرِ": [
+   817939,
+   7776
+  ],
+  "الْمَغْضُوبِ": [
+   825715,
+   11119
+  ],
+  "الضَّالِّينَ": [
+   836834,
+   7149
+  ],
+  "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ": [
+   843983,
+   18016
+  ],
+  "إِنَّا": [
+   861999,
+   7149
+  ],
+  "أَعْطَيْنَاكَ": [
+   869148,
+   12791
+  ],
+  "الْكَوْثَرَ": [
+   881939,
+   10284
+  ],
+  "فَصَلِّ لِرَبِّكَ وَانْحَرْ": [
+   892223,
+   15508
+  ],
+  "فَصَلِّ": [
+   907731,
+   9030
+  ],
+  "لِرَبِّكَ": [
+   916761,
+   11119
+  ],
+  "وَانْحَرْ": [
+   927880,
+   9239
+  ],
+  "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ": [
+   937119,
+   16135
+  ],
+  "إِنَّ": [
+   953254,
+   4014
+  ],
+  "شَانِئَكَ": [
+   957268,
+   10075
+  ],
+  "هُوَ": [
+   967343,
+   5477
+  ],
+  "الْأَبْتَرُ": [
+   972820,
+   9239
+  ],
+  "سُبْحَانَ رَبِّيَ الْعَظِيمِ": [
+   982059,
+   14881
+  ],
+  "سُبْحَانَ": [
+   996940,
+   8403
+  ],
+  "رَبِّيَ": [
+   1005343,
+   8194
+  ],
+  "الْعَظِيمِ": [
+   1013537,
+   9239
+  ],
+  "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ": [
+   1022776,
+   16553
+  ],
+  "سَمِعَ": [
+   1039329,
+   7776
+  ],
+  "لِمَنْ": [
+   1047105,
+   8194
+  ],
+  "حَمِدَهُ": [
+   1055299,
+   8612
+  ],
+  "رَبَّنَا لَكَ الْحَمْدُ": [
+   1063911,
+   12373
+  ],
+  "رَبَّنَا": [
+   1076284,
+   8821
+  ],
+  "لَكَ": [
+   1085105,
+   8194
+  ],
+  "سُبْحَانَ رَبِّيَ الْأَعْلَىٰ": [
+   1093299,
+   18225
+  ],
+  "الْأَعْلَىٰ": [
+   1111524,
+   11537
+  ],
+  "قُلْ هُوَ اللَّهُ أَحَدٌ": [
+   1123061,
+   12164
+  ],
+  "قُلْ": [
+   1135225,
+   4850
+  ],
+  "أَحَدٌ": [
+   1140075,
+   7985
+  ],
+  "اللَّهُ الصَّمَدُ": [
+   1148060,
+   10701
+  ],
+  "الصَّمَدُ": [
+   1158761,
+   9239
+  ],
+  "لَمْ يَلِدْ وَلَمْ يُولَدْ": [
+   1168000,
+   15090
+  ],
+  "لَمْ": [
+   1183090,
+   6313
+  ],
+  "يَلِدْ": [
+   1189403,
+   9239
+  ],
+  "وَلَمْ": [
+   1198642,
+   7567
+  ],
+  "يُولَدْ": [
+   1206209,
+   9448
+  ],
+  "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ": [
+   1215657,
+   17807
+  ],
+  "يَكُنْ": [
+   1233464,
+   9448
+  ],
+  "كُفُوًا": [
+   1242912,
+   10075
+  ],
+  "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ": [
+   1252987,
+   27002
+  ],
+  "التَّحِيَّاتُ": [
+   1279989,
+   11328
+  ],
+  "وَالصَّلَوَاتُ": [
+   1291317,
+   11328
+  ],
+  "وَالطَّيِّبَاتُ": [
+   1302645,
+   11537
+  ],
+  "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ": [
+   1314182,
+   32435
+  ],
+  "السَّلَامُ": [
+   1346617,
+   9239
+  ],
+  "عَلَيْكَ": [
+   1355856,
+   9657
+  ],
+  "أَيُّهَا": [
+   1365513,
+   9448
+  ],
+  "النَّبِيُّ": [
+   1374961,
+   10284
+  ],
+  "وَرَحْمَةُ": [
+   1385245,
+   9657
+  ],
+  "وَبَرَكَاتُهُ": [
+   1394902,
+   11119
+  ],
+  "السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ": [
+   1406021,
+   27211
+  ],
+  "عَلَيْنَا": [
+   1433232,
+   10075
+  ],
+  "وَعَلَىٰ": [
+   1443307,
+   8821
+  ],
+  "عِبَادِ": [
+   1452128,
+   8821
+  ],
+  "الصَّالِحِينَ": [
+   1460949,
+   10910
+  ],
+  "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ": [
+   1471859,
+   38705
+  ],
+  "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ": [
+   1510564,
+   60439
+  ],
+  "صَلِّ": [
+   1571003,
+   4432
+  ],
+  "عَلَىٰ": [
+   1575435,
+   7985
+  ],
+  "مُحَمَّدٍ": [
+   1583420,
+   9657
+  ],
+  "آلِ": [
+   1593077,
+   6522
+  ],
+  "كَمَا": [
+   1599599,
+   8403
+  ],
+  "صَلَّيْتَ": [
+   1608002,
+   9448
+  ],
+  "إِبْرَاهِيمَ": [
+   1617450,
+   9657
+  ],
+  "إِنَّكَ": [
+   1627107,
+   10284
+  ],
+  "حَمِيدٌ": [
+   1637391,
+   8821
+  ],
+  "مَجِيدٌ": [
+   1646212,
+   8821
+  ],
+  "اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ": [
+   1655033,
+   66499
+  ],
+  "بَارِكْ": [
+   1721532,
+   6731
+  ],
+  "بَارَكْتَ": [
+   1728263,
+   8612
+  ],
+  "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ": [
+   1736875,
+   39332
+  ],
+  "آتِنَا": [
+   1776207,
+   10701
+  ],
+  "فِي": [
+   1786908,
+   4432
+  ],
+  "الدُّنْيَا": [
+   1791340,
+   9239
+  ],
+  "حَسَنَةً": [
+   1800579,
+   9448
+  ],
+  "وَفِي": [
+   1810027,
+   6940
+  ],
+  "الْآخِرَةِ": [
+   1816967,
+   10701
+  ],
+  "وَقِنَا": [
+   1827668,
+   9239
+  ],
+  "عَذَابَ": [
+   1836907,
+   8821
+  ],
+  "النَّارِ": [
+   1845728,
+   8194
+  ],
+  "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ": [
+   1853922,
+   38914
+  ],
+  "اغْفِرْ": [
+   1892836,
+   8821
+  ],
+  "لِي": [
+   1901657,
+   6313
+  ],
+  "وَلِوَالِدَيَّ": [
+   1907970,
+   12164
+  ],
+  "وَلِلْمُؤْمِنِينَ": [
+   1920134,
+   11328
+  ],
+  "يَوْمَ": [
+   1931462,
+   8194
+  ],
+  "يَقُومُ": [
+   1939656,
+   8821
+  ],
+  "الْحِسَابُ": [
+   1948477,
+   10284
+  ],
+  "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ": [
+   1958761,
+   20733
+  ],
+  "عَلَيْكُمْ": [
+   1979494,
+   10910
+  ]
+ },
+ "tr": {
+  "Allah rızası için abdest almaya kalben niyet et. Besmele çek. Suyun deriye veya tırnaklara ulaşmasını engelleyen şeyleri gider.": [
+   0,
+   83008
+  ],
+  "Ellerini bileklerine kadar üç defa yıka. Parmak aralarını ovuştur. Varsa yüzüğünü oynatıp altına su ulaştır.": [
+   83008,
+   71515
+  ],
+  "Sağ elinle ağzına su al, çalkala ve suyu çıkar. Bunu üç defa yap.": [
+   154523,
+   47064
+  ],
+  "Sağ elinle burnuna hafifçe su ver, sol elinle temizle. Toplam üç defa tekrarla.": [
+   201587,
+   53751
+  ],
+  "Saç bitiminden çene altına, bir kulaktan diğerine yüzünü üç defa yıka. Yüzün tamamını bir defa yıkamak farzdır.": [
+   255338,
+   67962
+  ],
+  "Önce sağ, sonra sol kolunu dirsekler dâhil üçer defa yıka. Her iki kolu birer defa tamamen yıkamak farzdır.": [
+   323300,
+   68589
+  ],
+  "Ellerini yeniden ıslatıp başını önden arkaya bir defa mesh et. Hanefî mezhebinde başın en az dörtte birini mesh etmek farzdır.": [
+   391889,
+   73604
+  ],
+  "Islak işaret parmaklarınla kulak kıvrımlarını, başparmaklarınla kulaklarının arkasını bir defa mesh et.": [
+   465493,
+   54796
+  ],
+  "Sağdan başlayarak ayaklarını bilek kemikleri ve topuklarla birlikte üçer defa yıka. Parmak aralarını unutma. Her ayağı bir defa tamamen yıkamak farzdır.": [
+   520289,
+   94293
+  ],
+  "Abdestten sonra bu şehadeti ve duayı okuyabilirsin. Okumak abdestin şartı değildir.": [
+   614582,
+   55632
+  ],
+  "Bu prova namaz öncesi içindir. Namaz için vaktin girdiğinden, gerekli temizliği yaptığından ve abdestli olduğundan emin ol. Örtünmeye dikkat et, temiz bir yerde kıbleye dön. Bu vaktin farzını kılmaya kalben niyet et.": [
+   670214,
+   129193
+  ],
+  "Ayakta ellerini omuz hizasına kaldır. Avuç içlerin kıbleye dönükken tekbir getir.": [
+   799407,
+   53542
+  ],
+  "Göğsünde sağ elini sol elinin üzerine koy. Sübhâneke’yi oku, ardından eûzü çek.": [
+   852949,
+   54169
+  ],
+  "Besmeleyle başla. Son ayetten sonra sessizce âmin de.": [
+   907118,
+   42048
+  ],
+  "İlk iki rekâtta Fâtiha’dan sonra kısa bir sûre oku. Aşağıdaki sûre bir örnektir.": [
+   949166,
+   53751
+  ],
+  "Tekbirle rükûya eğil. Dizlerini hafif bük, parmakların bitişik hâlde ellerini dizlerine koy. Tesbihi üç kez söyle.": [
+   1002917,
+   72977
+  ],
+  "İlk sözü söyleyerek doğrul. Kollarını yanlarına bırakıp dimdik dur ve ikinci sözü söyle.": [
+   1075894,
+   51661
+  ],
+  "Tekbir getir. Dizlerini, avuçlarını, alnını ve burnunu yere koy. Ayak parmaklarını kıbleye çevir. Kollarını yanlarına bitiştir. Tesbihi üç kez söyle.": [
+   1127555,
+   104115
+  ],
+  "Tekbirle doğrul. Ayaklarını sağ yanına çıkararak otur. Ellerini uyluklarına koy ve biraz bekle.": [
+   1231670,
+   65245
+  ],
+  "Tekbir getirerek ayağa kalk. Göğsünde sağ elini sol elinin üzerine koy.": [
+   1296915,
+   47064
+  ],
+  "Tekbirle doğrul. Ayaklarını sağ yanına çıkararak otur. Ettehiyyâtü’yü oku.": [
+   1343979,
+   55423
+  ],
+  "Oturuşunu koru. Salavatları ve ardından duaları oku.": [
+   1399402,
+   39959
+  ],
+  "Başını sağa çevirerek selam ver.": [
+   1439361,
+   22822
+  ],
+  "Başını sola çevirerek tekrar selam ver. Böylece namaz tamamlanır.": [
+   1462183,
+   46019
+  ],
+  "Ayakta ellerini başparmakların kulak memelerine gelecek şekilde kaldır. Avuç içlerin kıbleye dönükken tekbir getir.": [
+   1508202,
+   68589
+  ],
+  "Göbek altında sağ elinle sol bileğini tut. Sübhâneke’yi oku, ardından eûzü çek.": [
+   1576791,
+   54169
+  ],
+  "Tekbirle rükûya eğil. Sırtını düz tut, parmaklarını açarak dizlerini kavra. Tesbihi üç kez söyle.": [
+   1630960,
+   66499
+  ],
+  "Tekbir getir. Dizlerini, avuçlarını, alnını ve burnunu yere koy. Ayak parmaklarını kıbleye çevir. Dirseklerini yerden ve yanlarından uzak tut. Tesbihi üç kez söyle.": [
+   1697459,
+   109758
+  ],
+  "Tekbirle doğrul. Sol ayağının üzerine otur. Sağ ayağını dik tutup parmaklarını kıbleye yönelt. Ellerini uyluklarına koy ve biraz bekle.": [
+   1807217,
+   89278
+  ],
+  "Tekbir getirerek ayağa kalk. Göbek altında sağ elinle sol bileğini tut.": [
+   1896495,
+   46019
+  ],
+  "Tekbirle doğrul. Sol ayağının üzerine otur. Sağ ayağını dik tutup parmaklarını kıbleye yönelt. Ettehiyyâtü’yü oku.": [
+   1942514,
+   79247
+  ],
+  "Dinle ve bu satırı tekrar et.": [
+   2021761,
+   22195
+  ]
+ },
+ "en": {
+  "Intend in your heart to make wudu for Allah. Say Bismillah. Remove anything that blocks water from reaching the skin or nails.": [
+   0,
+   70261
+  ],
+  "Wash both hands up to the wrists three times. Rub between your fingers and move any rings so water reaches underneath.": [
+   70261,
+   62737
+  ],
+  "Take water in your right hand, rinse your mouth and spit it out. Do this three times.": [
+   132998,
+   48945
+  ],
+  "Bring a little water to your nostrils with your right hand. Gently clear your nose with your left. Repeat three times in total.": [
+   181943,
+   73395
+  ],
+  "Wash from your usual hairline to your chin and from ear to ear three times. Washing the whole face once is obligatory.": [
+   255338,
+   64618
+  ],
+  "Wash the right arm and then the left, including the elbows. Wash each three times. One complete wash of each is obligatory.": [
+   319956,
+   73186
+  ],
+  "With freshly wetted hands, wipe the head once from the front towards the back. Wiping at least a quarter is obligatory in the Hanafi school.": [
+   393142,
+   70261
+  ],
+  "Wipe the folds of your ears with wet index fingers and behind them with your thumbs once.": [
+   463403,
+   44138
+  ],
+  "Wash the right foot, then the left, including ankle bones, heels and between toes. Wash each three times. One complete wash of each is obligatory.": [
+   507541,
+   85098
+  ],
+  "You can now say this testimony and prayer. It is optional.": [
+   592639,
+   38496
+  ],
+  "Practise before prayer. For the prayer itself, check the time, make sure you are ritually pure, cover appropriately and face the Kaaba in a clean place. Intend this obligatory prayer in your heart.": [
+   631135,
+   103488
+  ],
+  "Stand and raise your hands to shoulder height, palms towards the Kaaba. Say the takbir.": [
+   734623,
+   48736
+  ],
+  "Place your right hand over your left on your chest. Read the opening prayer and seek refuge in Allah.": [
+   783359,
+   51870
+  ],
+  "Begin with Bismillah. After the last verse, say Amin quietly.": [
+   835229,
+   44138
+  ],
+  "In the first two units, follow Al-Fatihah with a short surah. Here is one example.": [
+   879367,
+   53542
+  ],
+  "Say the takbir and bow. Bend your knees slightly, keeping fingers together on your knees. Repeat the praise three times.": [
+   932909,
+   72768
+  ],
+  "Say the first phrase as you rise. Stand fully upright, arms at your sides. Pause and say the second phrase.": [
+   1005677,
+   72559
+  ],
+  "Say the takbir. Rest your knees, palms, forehead and nose on the ground, toes towards the Kaaba. Keep your arms close. Repeat the praise three times.": [
+   1078236,
+   94920
+  ],
+  "Rise with the takbir. Sit with both feet tucked to your right. Rest your hands on your thighs and pause.": [
+   1173156,
+   64618
+  ],
+  "Say the takbir as you stand. Place your right hand over your left on your chest.": [
+   1237774,
+   48527
+  ],
+  "Rise with the takbir. Sit with both feet tucked to your right. Recite the testimony.": [
+   1286301,
+   53124
+  ],
+  "Remain seated. Read the blessings and then the prayers.": [
+   1339425,
+   36824
+  ],
+  "Turn your head to the right and say the greeting.": [
+   1376249,
+   24285
+  ],
+  "Turn your head to the left and repeat the greeting to complete the prayer.": [
+   1400534,
+   31599
+  ],
+  "Stand and raise your hands, palms towards the Kaaba, thumbs near the earlobes. Say the takbir.": [
+   1432133,
+   55423
+  ],
+  "Hold your left wrist with your right hand below your navel. Read the opening prayer and seek refuge in Allah.": [
+   1487556,
+   52706
+  ],
+  "Say the takbir and bow. Keep your back level and grip your knees with fingers apart. Repeat the praise three times.": [
+   1540262,
+   71515
+  ],
+  "Say the takbir. Rest your knees, palms, forehead and nose on the ground, toes towards the Kaaba. Keep elbows lifted and away from your sides. Repeat the praise three times.": [
+   1611777,
+   103906
+  ],
+  "Rise with the takbir. Sit on your left foot with your right foot upright and toes towards the Kaaba. Rest your hands on your thighs and pause.": [
+   1715683,
+   82799
+  ],
+  "Say the takbir as you stand. Hold your left wrist with your right hand below your navel.": [
+   1798482,
+   48527
+  ],
+  "Rise with the takbir. Sit on your left foot with your right foot upright and toes towards the Kaaba. Recite the testimony.": [
+   1847009,
+   71306
+  ],
+  "Listen, then practise this line.": [
+   1918315,
+   24076
+  ]
+ }
+}

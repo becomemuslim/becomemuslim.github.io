@@ -360,6 +360,8 @@ async function processRecording() {
     console.error(error);
   }
 }
+// Reading and listening offline also work without recording support.
+ensureOfflineCache();
 if (
   !navigator.mediaDevices?.getUserMedia ||
   !window.MediaRecorder ||
@@ -373,7 +375,6 @@ if (
     ),
   );
 } else {
-  ensureOfflineCache();
   startButton.onclick = async () => {
     if (busy) return;
     busy = true;

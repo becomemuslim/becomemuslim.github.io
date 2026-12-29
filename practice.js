@@ -87,7 +87,7 @@
 <button id="slow" aria-pressed="false">${t("Slow", "Yavaş")}</button></div>
 <p id="spoken-note" role="status"></p>
 <div id="phrases"></div>
-<p class="quiet" id="accuracy">${t("Tap an Arabic word to hear it. Device speech can mispronounce words. Check your recitation with a teacher.", "Dinlemek için Arapça bir kelimeye dokun. Cihazın yapay sesi telaffuz hatası yapabilir. Okuyuşunu bir hocayla kontrol et.")}</p>
+<p class="quiet" id="accuracy">${t("Tap an Arabic word to hear it. These synthetic speech samples may mispronounce words. Check your recitation with a teacher.", "Dinlemek için Arapça bir kelimeye dokun. Yapay ses telaffuz hatası yapabilir. Okuyuşunu bir hocayla kontrol et.")}</p>
 </div></div>
 </div></div>
 <div class="studio-controls"><div class="timing">
@@ -160,13 +160,57 @@
     : "10";
   $("#narration").checked = !!prefs.voice;
   $("#slow").setAttribute("aria-pressed", String(!!prefs.slow));
-  const synth = window.speechSynthesis;
+  // Reuse the same media element across gestures and automatic steps on iOS.
+  const player = new Audio();
+  player.playsInline = true;
+  const packs = new Map(),
+    loaded = new Map();
+  let src, playingButton;
+  function pack(name) {
+    if (!packs.has(name)) {
+      packs.set(
+        name,
+        fetch("practice-audio/" + name)
+          .then((r) => {
+            if (!r.ok) throw Error(r.status);
+            return name === "clips.json" ? r.json() : r.blob();
+          })
+          .then((data) => {
+            loaded.set(name, data);
+            return data;
+          })
+          .catch((err) => {
+            packs.delete(name);
+            throw err;
+          }),
+      );
+    }
+    return packs.get(name);
+  }
+  function warm() {
+    for (const name of ["clips.json", "ar.bin", tr ? "tr.bin" : "en.bin"])
+      pack(name).catch(() => {});
+  }
+  function speed() {
+    player.playbackRate =
+      $("#slow").getAttribute("aria-pressed") === "true" ? 0.76 : 1;
+  }
+  function release() {
+    player.onended = player.onerror = null;
+    player.pause();
+    if (src) {
+      URL.revokeObjectURL(src);
+      src = null;
+    }
+  }
   const auto = $("#auto");
   function stop() {
     serial++;
     clearTimeout(timer);
-    if (active) synth?.cancel();
+    release();
     active = false;
+    modal.querySelector(".playback")?.classList.remove("playback");
+    playingButton = null;
     running = false;
     modal.querySelector(".playing")?.classList.remove("playing");
     auto.textContent = t("▶ Rehearse", "▶ Prova");
@@ -174,51 +218,57 @@
     $("#hear").textContent = t("Play Arabic", "Arapçayı dinle");
     $("#narrate").textContent = t("Listen to guidance", "Yönergeyi dinle");
   }
-  function say(text, arabic, then, mark) {
+  async function say(text, arabic, then, mark) {
     const token = serial;
     const lang = arabic ? "ar" : tr ? "tr" : "en";
-    const voice = synth
-      ?.getVoices()
-      .find(
-        (v) => v.localService && v.lang.toLowerCase().split(/[-_]/)[0] === lang,
-      );
-    const unavailable = () => {
-      if (token !== serial) return;
-      active = false;
-      mark?.classList.remove("playing");
-      const language = {
-        ar: t("Arabic", "Arapça"),
-        tr: "Türkçe",
-        en: "English",
-      }[lang];
-      $("#spoken-note").textContent = t(
-        "Install a local " + language + " voice on your device to listen.",
-        "Dinlemek için cihazına " + language + " konuşma sesi yükle.",
-      );
-      if (running) {
-        if (!arabic && steps[index].lines.length) playLines(0, schedule);
-        else schedule();
-      } else stop();
-    };
-    if (!voice) return unavailable();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = voice.lang;
-    utter.voice = voice;
-    utter.rate =
-      $("#slow").getAttribute("aria-pressed") === "true" ? 0.62 : 0.9;
-    mark?.classList.add("playing");
     active = true;
-    utter.onend = () => {
+    const note = $("#spoken-note");
+    const waiting = setTimeout(() => {
+      if (token === serial)
+        note.textContent = t("Loading audio…", "Ses yükleniyor…");
+    }, 350);
+    const failed = () => {
+      clearTimeout(waiting);
       if (token !== serial) return;
-      active = false;
-      mark?.classList.remove("playing");
-      then();
+      stop();
+      note.textContent = t(
+        "Could not play audio. Check the connection and tap again.",
+        "Ses oynatılamadı. Bağlantını kontrol edip tekrar dokun.",
+      );
     };
-    utter.onerror = unavailable;
     try {
-      synth.speak(utter);
+      const file = lang + ".bin";
+      if (!loaded.has(file) || !loaded.has("clips.json")) {
+        // Unlock this element during the tap while a cold cache is loading.
+        player.src =
+          "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
+        player.play().catch(() => {});
+        await Promise.all([pack("clips.json"), pack(file)]);
+      }
+      const list = loaded.get("clips.json"),
+        data = loaded.get(file);
+      if (token !== serial) return;
+      const [start, size] = list[lang][text];
+      release();
+      src = URL.createObjectURL(data.slice(start, start + size, "audio/mpeg"));
+      player.src = src;
+      player.onended = () => {
+        if (token !== serial) return;
+        active = false;
+        mark?.classList.remove("playing");
+        then();
+      };
+      player.onerror = failed;
+      speed();
+      await player.play();
+      if (token !== serial) return;
+      speed();
+      note.textContent = "";
+      mark?.classList.add("playing");
     } catch {
-      unavailable();
+      failed();
+    } finally {
+      clearTimeout(waiting);
     }
   }
   function playLines(i, after, repetition = 1) {
@@ -258,17 +308,25 @@
     auto.setAttribute("aria-pressed", "true");
     const cur = steps[index];
     if (!$("#narration").checked) return schedule();
-    say(cur.title + ". " + cur.body, false, () => playLines(0, schedule));
+    say(cur.body, false, () => playLines(0, schedule));
   }
   function playOne(text, node) {
     stop();
     $("#spoken-note").textContent = "";
     say(text, true, stop, node);
   }
-  function draw() {
+  function draw(replay = false) {
     const art = document.createElement("div");
     $("#scene").replaceChildren(art);
-    practiceArt(art, steps[index].pose, woman, true, steps[index - 1]?.pose);
+    practiceArt(
+      art,
+      steps[index].pose,
+      woman,
+      true,
+      replay && steps[index - 1]?.pose === steps[index].pose
+        ? undefined
+        : (steps[index - 1]?.pose ?? steps[index].pose),
+    );
   }
   function renderLines(lines) {
     const root = $("#phrases");
@@ -347,6 +405,7 @@
     );
     if (!modal.open) {
       $("#voice").pause();
+      warm();
       modal.showModal();
       document.body.classList.add("studying");
     }
@@ -371,7 +430,7 @@
     open(id);
   };
   $("#jump").onchange = (e) => go(e.target.selectedIndex);
-  $("#replay").onclick = draw;
+  $("#replay").onclick = () => draw(true);
   $("#backward").onclick = () => go(index - 1);
   $("#forward").onclick = () => {
     if (index < steps.length - 1) return go(index + 1);
@@ -388,21 +447,26 @@
       "aria-pressed",
       String(b.getAttribute("aria-pressed") !== "true"),
     );
+    speed();
     storePractice();
   };
   $("#hear").onclick = () => {
-    const playing = active;
+    const playing = active && playingButton === "hear";
     stop();
     if (playing) return;
     $("#spoken-note").textContent = "";
+    playingButton = "hear";
+    $("#hear").classList.add("playback");
     $("#hear").textContent = t("Stop", "Durdur");
     playLines(0, stop);
   };
   $("#narrate").onclick = () => {
-    const playing = active;
+    const playing = active && playingButton === "narrate";
     stop();
     if (playing) return;
     $("#spoken-note").textContent = "";
+    playingButton = "narrate";
+    $("#narrate").classList.add("playback");
     $("#narrate").textContent = t("Stop", "Durdur");
     say(steps[index].body, false, stop);
   };
@@ -431,5 +495,4 @@
       open(a.hash === "#wudu" ? "wudu" : lastPrayer);
     }
   });
-  synth?.getVoices();
 })();

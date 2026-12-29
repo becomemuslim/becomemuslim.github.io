@@ -1,285 +1,268 @@
-// Side profiles use joint positions on the same mat, facing right.
+// Artwork stays local. All coordinates in the prayer scene are relative to the mat.
 const practiceArt = (() => {
-  const skin = "#edbd8a",
-    ink = "#073f3b",
-    robe = "#197060",
-    light = "#fff4d9",
-    gold = "#e5b875";
-  const path = (d, fill = "none", stroke = ink, width = 2) =>
-    '<path d="' +
-    d +
-    '" fill="' +
-    fill +
-    '" stroke="' +
-    stroke +
-    '" stroke-width="' +
-    width +
-    '"/>';
-  const dot = (x, y, r, c) =>
-    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
-  const washPos = {
-    mouth: [160, 150],
-    nose: [160, 132],
-    head: [160, 61],
-    face: [160, 112],
-    ears: [98, 125],
-    hands: [159, 122],
-    foot: [176, 155],
-    arm: [143, 122],
-    drop: [160, 125],
-  };
-  function wash(id) {
-    let art = "";
-    if (id === "drop")
-      return (
-        path("M160 47Q49 193 160 201Q271 193 160 47Z", "#4bafa8") +
-        path("M128 148q1 23 24 29", "none", light, 6) +
-        '<g class="ripples">' +
-        path("M81 192C11 226 309 226 239 192", "none", robe, 3) +
-        "</g>"
-      );
-    if (id === "hands")
-      art =
-        path(
-          "M127 211L125 175Q101 144 91 120Q88 100 103 106L124 129L111 66Q110 52 123 56L142 108L135 44Q136 31 149 37L158 104L161 49Q166 35 175 48L175 109L184 72Q193 58 199 74L193 142Q193 164 178 181L181 211",
-          skin,
-        ) + path("M129 139q18-19 43-8m-41 53 39 1");
-    else if (id === "arm")
-      art =
-        path(
-          "M75 56L51 151Q48 178 79 174L212 131Q245 133 279 102Q283 92 272 95L239 106L270 77Q272 66 260 71L226 90L239 71Q235 61 223 70L197 100L96 124L119 68",
-          skin,
-        ) +
-        path("M61 53L71 27L132 46L119 81Z", robe) +
-        path("M75 147l12 6m108-48 9 19");
-    else if (id === "foot")
-      art =
-        path(
-          "M84 54L76 152Q60 192 103 193Q153 182 179 194H247Q275 180 250 167L189 146L142 100L141 54",
-          skin,
-        ) +
-        path("M95 137q12 18 25-2M231 177l11-9m-23 4 9-10m-22 4 8-10") +
-        path("M74 30H154V72H74Z", robe);
-    else {
-      art =
-        path("M126 171V194L73 217H247L194 194V171", skin) +
-        path(
-          "M109 112C76 85 82 157 110 145M211 112C244 85 238 157 210 145",
-          skin,
-        ) +
-        path(
-          "M104 96Q104 39 160 39T216 96L210 145Q195 188 160 189Q125 188 110 145Z",
-          skin,
-        ) +
-        path(
-          "M104 107Q83 33 157 29Q237 32 216 107L200 77Q153 93 120 75Z",
-          ink,
-        ) +
-        path(
-          "M125 111q9 6 19 0m32 0q9 6 19 0M160 116l-5 16 9 1m-15 17q11 5 22 0",
-        );
-    }
-    const [x, y] = washPos[id];
-    const tracks = {
-      arm: "M82 -24 Q12 4 -72 25",
-      foot: "M61 22 Q-12 5 -68 -27",
-      head: "M0 15 V-23",
-      hands: "M-5 -58 L2 48",
-      face: "M0 -36 V60",
-      ears: "M-2 10 V-10",
-      mouth: "M-28 20 L0 0",
-      nose: "M0 15 L0 -5",
+  const wash = [
+    "drop",
+    "hands",
+    "mouth",
+    "nose",
+    "face",
+    "arm",
+    "head",
+    "ears",
+    "foot",
+  ];
+  function ablution(host, tile) {
+    const pos = [
+      [55, 75],
+      [59, 50],
+      [43, 60],
+      [70, 55],
+      [50, 48],
+      [48, 63],
+      [50, 20],
+      [54, 42],
+      [54, 69],
+    ][tile];
+    host.innerHTML = `<div class="wash-art" style="background-position:${(tile % 3) * 50}% ${Math.floor(tile / 3) * 50}%">
+<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(${pos.join(" ")})">
+${[
+  [-10, 2],
+  [5, 10],
+  [14, -6],
+  [-2, -7],
+  [-13, 7],
+]
+  .map(
+    ([x, y], i) =>
+      `<g transform="translate(${x} ${y})"><path class="trickle" style="animation-delay:${i * 0.31}s" fill="#c1f7ff" stroke="#387984" stroke-width=".3" d="M0-3Q-4 2 0 2Q4 2 0-3Z"/></g>`,
+  )
+  .join("")}
+</g></svg></div>`;
+  }
+  const rad = Math.PI / 180;
+  const point = ([x, y], degrees, length) => [
+    x + Math.sin(degrees * rad) * length,
+    y - Math.cos(degrees * rad) * length,
+  ];
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const deg = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) / rad;
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const group = ([x, y], angle, body) =>
+    `<g transform="translate(${x} ${y}) rotate(${angle})">${body}</g>`;
+  const path = (d, fill, attrs = "") =>
+    `<path d="${d}" fill="${fill}" ${attrs}/>`;
+  const skin = "url(#skinTone)",
+    silk = "url(#silk)",
+    coat = "url(#coat)",
+    shade = "#061f2e38",
+    shine = "#fffde831",
+    gold = "#d9b273";
+  const gradient = (name, colors) =>
+    `<linearGradient id="${name}">${colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+  function stage(w) {
+    return `<svg viewBox="0 0 400 318" aria-hidden="true">
+<defs>
+${gradient("coat", w ? ["#102c3f", "#285567", "#447082", "#214356"] : ["#073c39", "#14675b", "#368778", "#125049"])}
+${gradient("silk", ["#baa889", "#e6d9b8", "#fff5db", "#d2bd99"])}
+${gradient("skinTone", ["#a66039", "#d99260", "#f2bf89"])}
+${gradient("limb", ["#0b302e", "#195447", "#358770"])}
+<pattern id="rug" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 11 0 22 8 11 16Z" fill="none" stroke="#ffc779" stroke-width="1"/><circle cx="11" cy="8" r="2" fill="#f3d5a4"/></pattern>
+</defs>
+<path d="M12 265H388L400 301H0Z" fill="#7e612344"/>
+<path d="M24 262H376L394 297H6Z" fill="#113f3c" stroke="#bd9658" stroke-width="2"/>
+<path d="M32 265H368L381 294H19Z" fill="url(#rug)" stroke="#ecc386"/>
+<path d="M48 268H349L366 280 349 291H34Z" fill="#226558" stroke="#e5bf80"/>
+<ellipse cx="195" cy="281" rx="133" ry="7" fill="#061d2480"/>
+<g class="pose"></g></svg>`;
+  }
+  // Shin, thigh, spine and neck angles, elbow and wrist offsets from the shoulder,
+  // hand direction, kneeling weight and head turn. Angles keep limb lengths constant.
+  function poses(w) {
+    const up = [0, 0, 0, 10, 0, 44, 4, 81, 87, 0, 0];
+    const sit = [102, -57, 0, 10, 10, 44, 40, 83, 27, 1, 0];
+    return {
+      up,
+      raise: [0, 0, 0, 7, 30, 31, -1, -25, -88, 0, 0],
+      fold: [0, 0, 0, 11, 1, 44, 20, 55, -96, 0, 0],
+      bow: [0, 0, 90, 90, -28, 32, -67, 56, 93, 0, 0],
+      bend: [40, -39, 46, 48, 9, 44, 13, 83, 94, 0.33, 0],
+      kneel: [102, -15, 37, 40, 12, 44, 37, 79, 64, 1, 0],
+      reach: [102, -20, 75, 71, 2, 43, 32, 88, 5, 1, 0],
+      down: [102, -22, 115, 133, -26, 32, 9, 43, 0, 1, 0],
+      sit,
+      right: [...sit.slice(0, 10), 1],
+      left: [...sit.slice(0, 10), -1],
+      ...(w
+        ? {
+            raise: [0, 0, 0, 8, 26, 38, 26, 5, -89, 0, 0],
+            fold: [0, 0, 0, 9, 5, 42, 20, 23, -97, 0, 0],
+            bow: [10, -11, 66, 72, -12, 42, -43, 83, 64, 0, 0],
+            down: [102, -40, 107, 128, -33, 34, 9, 41, 0, 1, 0],
+          }
+        : {}),
     };
-    const move = matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? ""
-      : '<animateMotion path="' +
-        tracks[id] +
-        '" dur="1.8s" repeatCount="' +
-        (["head", "ears"].includes(id) ? 1 : 3) +
-        '"/>';
-    const target = (cx, cy, r) =>
-      '<g transform="translate(' +
-      cx +
-      " " +
-      cy +
-      ')"><circle class="wash-ring" r="' +
-      r +
-      '" stroke="#037d84" stroke-width="3" fill="#8edef383"/>' +
-      "<g>" +
-      move +
-      path("M0 -12Q-17 8 0 10Q17 8 0 -12", "#037d84", light, 1) +
-      "</g>" +
-      "</g>";
-    return (
-      art +
-      target(x, y, id === "face" ? 52 : id === "hands" ? 33 : 18) +
-      (id === "ears" ? target(222, y, 18) : "")
+  }
+  function head(w, turn) {
+    const face = path(
+      "M-15 -9Q-10-24 7-18Q17-14 17-5L20 3L17 5Q17 19 9 18L1 16L-7 23L-15 14Z",
+      skin,
+    );
+    const features = path(
+      "M7 -3Q12 -6 15 -3L11 -4ZM9 0L15 0Q12 3 9 0M13 9L17 8L16 10Z",
+      "#462b23",
+    );
+    const hat = w
+      ? path(
+          "M-20 10C-23-28 4-32 18-12Q-1-15 2 6Q2 16 14 18L5 26L-24 35Z",
+          silk,
+        ) + path("M-17-3Q-16-24 9-20Q-8-19-17-3", shine)
+      : path("M-16 12Q-26-18-7-21L12-14L4-10L0 4L-6 1L-6 11Z", "#30261f") +
+        path("M-5 4Q3 10 16 11L17 8Q20 29 8 24Q-3 22-5 4", "#342721") +
+        path("M-20-7L-17-19Q-1-27 17-17L18-9Q5-14-20-7", silk) +
+        path("M-19-12Q-1-17 17-13L18-11Q-1-15-19-10", gold);
+    const front =
+      path("M-14-10Q0-23 14-10Q19 17 0 20Q-17 17-14-10", skin) +
+      path("M-11-1L-3 0Q-7 3-11-1M3 0L11-1Q7 3 3 0M-4 10H4L0 12Z", "#35261e") +
+      (w
+        ? ""
+        : path("M-14 6Q0 19 14 6Q12 27 0 24Q-12 26-14 6", "#342721") +
+          path("M-18-11L-15-20Q0-26 15-20L18-11Z", silk));
+    return `<g opacity="${1 - Math.abs(turn)}">${face + features + hat}</g><g opacity="${Math.abs(turn)}">${turn < 0 ? path("M-18-9Q0-33 18-9L14 18H-14Z", w ? silk : "#342721") + (w ? "" : path("M-18-8V-18Q0-27 18-18V-8Z", silk)) : front}</g>`;
+  }
+  function segment(a, b, width, fill, flare = 0) {
+    const len = dist(a, b),
+      r = width / 2,
+      h = r + flare;
+    return group(
+      a,
+      deg(a, b) - 90,
+      path(
+        `M${-r} 0 Q0 ${-r * 1.8} ${r} 0 L${h} ${len} Q0 ${len + 5} ${-h} ${len}Z`,
+        fill,
+      ) +
+        path(
+          `M${r * 0.6} 2 Q${r * 0.32} ${len * 0.48} ${h * 0.7} ${len} L${h} ${len}Z`,
+          shade,
+        ) +
+        path(
+          `M${-r * 0.4} 3L${-h * 0.76} ${len}L${-h * 0.25} ${len * 0.9}Z`,
+          shine,
+        ),
     );
   }
-  const poses = {
-    // ankle, knee, hip, shoulder, head, elbow, hand
-    up: [139, 218, 139, 166, 139, 113, 140, 58, 144, 30, 143, 96, 147, 131],
-    raise: [139, 218, 139, 166, 139, 113, 140, 58, 144, 30, 171, 74, 137, 36],
-    fold: [139, 218, 139, 166, 139, 113, 140, 58, 144, 30, 139, 100, 166, 108],
-    bow: [102, 218, 102, 166, 102, 113, 161, 113, 192, 115, 135, 139, 105, 166],
-    sit: [99, 217, 152, 218, 110, 188, 110, 129, 116, 101, 119, 169, 152, 196],
-    down: [65, 216, 116, 216, 98, 165, 159, 187, 190, 211, 129, 209, 166, 222],
-  };
-  const female = {
-    raise: [139, 218, 139, 166, 139, 113, 140, 58, 144, 30, 169, 89, 170, 54],
-    fold: [139, 218, 139, 166, 139, 113, 140, 58, 144, 30, 146, 99, 164, 76],
-    bow: [107, 218, 116, 166, 99, 116, 153, 91, 183, 83, 138, 127, 117, 164],
-    down: [65, 216, 116, 216, 86, 180, 152, 191, 186, 211, 123, 214, 165, 222],
-  };
-  function person(p, w, turn) {
-    const [ax, ay, kx, ky, hx, hy, sx, sy, x, y, ex, ey, px, py] = p;
-    const lean = Math.atan2(sx - hx, hy - sy);
-    const coat = w ? "#275b69" : robe;
-    const stroke = (d, c, width) => path(d, "none", c, width);
-    const leg = "M" + ax + " " + ay + "L" + kx + " " + ky + " " + hx + " " + hy;
-    const back = "M" + hx + " " + hy + "L" + sx + " " + sy;
-    const arm = "M" + sx + " " + sy + "L" + ex + " " + ey + " " + px + " " + py;
-    const feet = ay - ky < 15;
-    const foot = feet
-      ? w && hx > 100
-        ? "M90 220l-20 3"
-        : "M" + ax + " 203l-4 19h10"
-      : "M" + ax + " 214v8h21";
-    const angle = (lean * 180) / Math.PI;
-    let art =
-      stroke(leg, ink, 28) +
-      stroke(leg, w ? coat : "#c9d8c5", 24) +
-      stroke(foot, skin, 8);
+  function figure(p, w) {
+    const [shin, thigh, lean, neck, ex, ey, wx, wy, hand, k, turn] = p;
+    const ankle = [121, 276 - k * 20],
+      knee = point(ankle, shin, 66),
+      hip = point(knee, thigh, 67);
+    const shoulder = point(hip, lean, 77),
+      skull = point(shoulder, neck, 33);
+    const elbow = [shoulder[0] + ex, shoulder[1] + ey],
+      wrist = [shoulder[0] + wx, shoulder[1] + wy];
+    const pants = w ? coat : silk;
+    let a = group(
+      ankle,
+      w && turn !== 0 ? 137 : k * 78,
+      path("M-6-4H8Q10 4 24 5Q30 7 27 10H-6Q-10 7-6-4Z", skin),
+    );
+    a +=
+      segment(knee, ankle, 27, pants, -3) + segment(hip, knee, 34, pants, -2);
     if (w)
-      art += path(
-        "M" +
-          (ax - 18) +
-          " " +
-          (ay + 3) +
-          "L" +
-          (hx - 17) +
-          " " +
-          hy +
-          " " +
-          (hx + 16) +
-          " " +
-          hy +
-          " " +
-          (kx + 11) +
-          " " +
-          ky +
-          " " +
-          (ax + 19) +
-          " " +
-          (ay + 4) +
-          "Z",
-        coat,
+      a += path(
+        `M${hip[0] - 22} ${hip[1]}L${ankle[0] - 21} ${ankle[1] + 2 + 23 * k}L${ankle[0] + 24} ${ankle[1] + 3 + 23 * k}L${knee[0] + 18} ${knee[1] + 12 * k}L${hip[0] + 21} ${hip[1]}Z`,
         coat,
       );
-    art +=
-      stroke(back, ink, 44) +
-      stroke(back, coat, 40) +
-      stroke("M" + sx + " " + sy + "L" + x + " " + y, skin, 18);
-    art +=
-      '<g transform="translate(' +
-      x +
-      " " +
-      y +
-      ") rotate(" +
-      angle +
-      ')">' +
-      (w
-        ? path("M-20 4Q-23-22 1-21Q23-19 17 8L27 44Q2 55-29 46Z", "#f1deb6")
-        : "") +
-      dot(0, 0, 16, w ? "#f1deb6" : skin) +
-      (!w ? path("M-16 -6Q-15-20 0-20T16-6Z", light) : "") +
-      '<g transform="scale(' +
-      (turn < 0 ? -1 : 1) +
-      ' 1)" opacity="' +
-      Math.abs(turn) +
-      '">' +
-      path(
-        "M-12 -9Q0-22 13-9L15 0L19 5L15 6Q16 19 4 18Q-13 15-12-9Z",
-        skin,
-        ink,
-        1.3,
-      ) +
-      (w
-        ? path(
-            "M-17 1Q-18-22 2-20Q13-20 16-9L0-6Q-6 13 13 19Q-12 21-17 1",
-            "#f1deb6",
-            "#b58b59",
-            1,
-          )
-        : path("M-16 2Q-20-19 2-19Q15-18 15-10L-3-6L-9 5Z", light) +
-          path("M-14-4L12-10", "none", gold, 2)) +
-      dot(10, 0, 1.35, ink) +
-      "</g></g>";
-    const wrist =
-      "M" +
-      (px * 0.72 + ex * 0.28) +
-      " " +
-      (py * 0.72 + ey * 0.28) +
-      "L" +
-      px +
-      " " +
-      py;
-    art +=
-      stroke(arm, ink, 16) +
-      stroke(arm, w ? "#427889" : "#369280", 12) +
-      stroke(wrist, skin, 9) +
-      dot(px, py, 5.6, skin);
-    return art;
+    a += segment(shoulder, skull, 19, skin);
+    const hem = 1 - 0.16 * k;
+    a += group(
+      shoulder,
+      lean,
+      '<g transform="scale(1 ' +
+        hem +
+        ')">' +
+        path(
+          "M-21 0Q-19-15 6-10Q21-8 22 15L22 60L28 98Q-1 106-30 99Q-18 58-21 0",
+          coat,
+        ) +
+        path("M-18 5Q-10 52-24 98L-12 99L-7 44L-3 100L9 99L-4 6Z", shade) +
+        path("M14 8Q22 22 21 74L12 43L19 95L7 98Z", shine) +
+        path("M-28 95Q-2 100 27 94L27 96Q0 102-29 97Z", gold) +
+        "</g>",
+    );
+    if (w)
+      a += group(
+        shoulder,
+        lean,
+        path("M-24-35Q-25-63 1-56Q23-56 22-26L36 23Q7 41-37 53Z", silk) +
+          path("M-14-18Q-16 14-32 48L-12 41L-1-6Q6 27 30 24Z", shade),
+      );
+    a += group(skull, neck, head(w, turn));
+    a +=
+      segment(shoulder, elbow, 23, coat) + segment(elbow, wrist, 20, coat, -2);
+    a += group(
+      wrist,
+      deg(elbow, wrist),
+      path("M-8-9H0V9H-8Z", silk) + path("M-6-9H-4V9H-6Z", gold),
+    );
+    a += group(
+      wrist,
+      hand,
+      path("M-1-4Q10-6 17-3L21 0Q21 5 5 5L-1 4Z", skin) +
+        path(
+          "M6-2L17 0M4 1L18 2",
+          "none",
+          'stroke="#a05a35" stroke-width=".6"',
+        ),
+    );
+    return a;
   }
-  function draw(host, id, w, animate = true, previous) {
-    const base =
-      '<svg viewBox="0 0 320 250" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">' +
-      path(
-        "M51 233V123Q51 51 160 12Q269 51 269 123V233Z",
-        "#fff8e880",
-        "#c6a56e",
-        1.5,
-      ) +
-      path("M41 234H279M68 240H252", "none", "#ac8747", 1.5);
-    const end = "</svg>";
-    if (id in washPos) {
-      host.innerHTML = base + wash(id) + end;
-      return;
-    }
-    const pose = (k) => (w && female[k]) || poses[k] || poses.sit;
-    const target = pose(id);
-    const initial = pose(previous || id);
-    const via =
-      (previous === "up" && id === "down") ||
-      (previous === "down" && id === "fold")
-        ? poses.sit
-        : null;
-    const rug =
-      path("M38 226H282L296 233H24Z", robe) +
-      path("M45 229H275", "none", gold, 2);
-    const frame = (t) => {
-      const from = via && t > 0.5 ? via : initial;
-      const to = via && t <= 0.5 ? via : target;
-      const u = via ? (t <= 0.5 ? t * 2 : t * 2 - 1) : t;
-      const p = from.map((v, i) => v + (to[i] - v) * u);
-      host.innerHTML =
-        base +
-        rug +
-        person(p, w, id === "left" ? 1 - 2 * t : id === "right" ? 1 - t : 1) +
-        end;
-    };
-    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame(1);
-      return;
-    }
+  return (host, id, w, animate = true, previous) => {
+    const tile = wash.indexOf(id);
+    if (tile >= 0) return ablution(host, tile);
+    const posesByName = poses(w);
+    const prior =
+      previous ||
+      {
+        raise: "up",
+        fold: "raise",
+        bow: "fold",
+        up: "bow",
+        down: "sit",
+        sit: "down",
+        left: "right",
+        right: "sit",
+      }[id];
+    let keys = [prior, id];
+    if (prior === "up" && id === "down")
+      keys = ["up", "bend", "kneel", "reach", "down"];
+    if (prior === "down" && id === "fold")
+      keys = ["down", "reach", "kneel", "bend", "up", "fold"];
+    if (prior === "sit" && id === "fold")
+      keys = ["sit", "kneel", "bend", "up", "fold"];
+    if (prior === "sit" && id === "down") keys = ["sit", "reach", "down"];
+    if (prior === "down" && id === "sit") keys = ["down", "reach", "sit"];
+    host.innerHTML = stage(w);
+    const body = host.querySelector(".pose");
+    const paint = (p) => (body.innerHTML = figure(p, w));
+    if (
+      !animate ||
+      prior === id ||
+      !prior ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return paint(posesByName[id]);
     const start = performance.now();
-    function tick(now) {
+    function frame(now) {
       if (!host.isConnected) return;
-      const k = Math.min(1, Math.max(0, (now - start) / 950));
-      frame(k * k * (3 - 2 * k));
-      if (k < 1) requestAnimationFrame(tick);
+      const t = Math.min(
+        1,
+        Math.max(0, (now - start) / (700 + keys.length * 240)),
+      );
+      const position = (0.5 - 0.5 * Math.cos(t * Math.PI)) * (keys.length - 1);
+      const i = Math.min(Math.floor(position), keys.length - 2);
+      paint(mix(posesByName[keys[i]], posesByName[keys[i + 1]], position - i));
+      if (t < 1) requestAnimationFrame(frame);
     }
-    tick(start);
-  }
-  return draw;
+    frame(start);
+  };
 })();

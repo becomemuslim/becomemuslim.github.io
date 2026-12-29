@@ -7,3 +7,11 @@ Changes: ConvInteger layers in model.int8.onnx were rewritten as Conv so the mod
 Runtime: ONNX Runtime Web, MIT license. See licenses/ONNX-RUNTIME-LICENSE.txt.
 
 Fonts: Noto Kufi Arabic and Outfit. SIL Open Font License 1.1. See licenses/OFL-FONTS.txt.
+
+Practice audio is synthesized speech, not a recording of a reciter.
+Generated and compressed with Piper voices from https://huggingface.co/rhasspy/piper-voices
+Arabic (ar_JO-clartts-medium) — ClArTTS, https://www.clartts.com/ (CC BY 4.0).
+English (en_GB-alba-medium) — University of Edinburgh, https://datashare.ed.ac.uk/handle/10283/3270 (CC BY 4.0).
+Turkish (tr_TR-dfki-medium) — DFKI, https://github.com/marytts/dfki-ot-data/ (CC BY-NC-SA 4.0).
+The Turkish practice audio is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+The Arabic and English practice audio is shared under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

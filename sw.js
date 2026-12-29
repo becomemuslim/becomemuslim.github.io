@@ -1,4 +1,4 @@
-const CACHE = "become-muslim-offline-7";
+const CACHE = "become-muslim-offline-8";
 // Kept across site updates, so the voice model downloads only once.
 const MODELS = "become-muslim-voice-nvidia-1";
 const SHELL = [
@@ -10,15 +10,20 @@ const SHELL = [
   "./about-tr.html",
   "./journey.js",
   "./lessons.js",
-  "./practice-art.js",
-  "./practice.js",
-  "./practice.css",
+  "./practice-art.js?v=2",
+  "./practice.js?v=2",
+  "./practice.css?v=2",
+  "./washing.webp",
+  "./practice-audio/clips.json",
+  "./practice-audio/ar.bin",
+  "./practice-audio/tr.bin",
+  "./practice-audio/en.bin",
   "./pattern.svg",
   "./bosphorus.webp",
   "./index.html",
   "./home.css?v=3",
   "./guide.js?v=2",
-  "./declaration.js?v=2",
+  "./declaration.js?v=3",
   "./model-worker.js?v=nvidia-1",
   "./icon.svg",
   "./icon-180.png",
@@ -81,7 +86,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(immutable ? MODELS : CACHE);
-      if (immutable) {
+      if (immutable || url.pathname.includes("/practice-audio/")) {
         const saved = await cache.match(event.request);
         if (saved) return saved;
       }
